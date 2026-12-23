@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمد — ديوان الأشعار الرومانسية</title>
+  <meta
+    name="description"
+    content="موقع ديوان محمد للأشعار الرومانسية والخواطر العذبة، مساحة أدبية دافئة مكتوبة بلغة HTML وCSS."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- الشريط العلوي -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand" id="brand-link" aria-label="الرئيسية - محمد">
+        <span class="brand-ornament" aria-hidden="true">✦</span>
+        <span class="brand-name">محمد</span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#poems" id="nav-poems">القصائد</a>
+        <a href="#whispers" id="nav-whispers">خواطر</a>
+        <a href="#dedication" id="nav-dedication">عن الديوان</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- الواجهة الرئيسية -->
+    <section class="hero" aria-label="مقدمة الديوان">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker">ديوانٌ للشعر والوجدان</p>
+          <h1 class="hero-title">محمد</h1>
+          <blockquote class="hero-couplet">
+            <span>يا من سكنتِ القلبَ دونَ استئذانِ</span>
+            <span>وصرتِ للروحِ نبضاً وللشعرِ معاني</span>
+          </blockquote>
+          <p class="hero-subtitle">
+            مختاراتٌ من الأشعار الرومانسية والخواطر الصادقة، صيغت بحبٍّ لتبقى
+            على ورق القلب لا تبهت ولا تُنسى.
+          </p>
+          <div class="hero-actions">
+            <a href="#poems" class="btn btn-primary" id="hero-explore-btn">
+              اقرأ القصائد
+            </a>
+            <button type="button" class="btn btn-ghost" id="random-poem-btn">
+              قصيدة اليوم
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم القصائد -->
+    <section class="section poems-section" id="poems" aria-labelledby="poems-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">المختارات الشعرية</p>
+          <h2 id="poems-heading" class="section-title">قصائدُ من القلب</h2>
+          <p class="section-desc">
+            اختر قصيدةً لتقرأها بهدوء، أو احتفظ بما يلامس قلبك في قائمة المفضلة.
+          </p>
+        </div>
+
+        <!-- أزرار التصنيف -->
+        <div class="filter-bar" role="tablist" aria-label="تصنيف القصائد">
+          <button
+            type="button"
+            class="filter-btn active"
+            data-filter="all"
+            role="tab"
+            aria-selected="true"
+            id="filter-all"
+          >
+            الكل
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="ghazal"
+            role="tab"
+            aria-selected="false"
+            id="filter-ghazal"
+          >
+            غزل
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="shawq"
+            role="tab"
+            aria-selected="false"
+            id="filter-shawq"
+          >
+            شوق
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="wafaa"
+            role="tab"
+            aria-selected="false"
+            id="filter-wafaa"
+          >
+            وفاء
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="favorites"
+            role="tab"
+            aria-selected="false"
+            id="filter-favorites"
+          >
+            المفضلة (<span id="fav-count">0</span>)
+          </button>
+        </div>
+
+        <!-- شبكة القصائد -->
+        <div class="poems-grid" id="poems-grid" aria-live="polite"></div>
+
+        <p class="empty-state hidden" id="empty-favorites">
+          لم تضف أي قصيدة إلى المفضلة بعد. اضغط على أيقونة القلب بجانب القصيدة التي
+          تحبها لتحفظها هنا.
+        </p>
+      </div>
+    </section>
+
+    <!-- قسم الخواطر القصيرة -->
+    <section class="section whispers-section" id="whispers" aria-labelledby="whispers-heading">
+      <div class="container">
+        <div class="whisper-panel">
+          <p class="section-eyebrow">همسات عابرة</p>
+          <h2 id="whispers-heading" class="visually-hidden">خواطر رومانسية قصيرة</h2>
+
+          <div class="quote-mark" aria-hidden="true">”</div>
+          <p class="whisper-text" id="whisper-text"></p>
+          <p class="whisper-meta" id="whisper-meta"></p>
+
+          <div class="whisper-controls">
+            <button type="button" class="btn-icon" id="prev-whisper" aria-label="الخاطرة السابقة">
+              →
+            </button>
+            <span class="whisper-dots" id="whisper-dots" aria-hidden="true"></span>
+            <button type="button" class="btn-icon" id="next-whisper" aria-label="الخاطرة التالية">
+              ←
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الإهداء وإضافة خاطرة -->
+    <section class="section dedication-section" id="dedication" aria-labelledby="dedication-heading">
+      <div class="container dedication-grid">
+        <div class="dedication-copy">
+          <p class="section-eyebrow">عن الديوان</p>
+          <h2 id="dedication-heading" class="section-title">إلى كلّ قلبٍ يؤمن بالمحبة</h2>
+          <p class="dedication-body">
+            جُمعت هذه الصفحات لتحمل اسم <strong>محمد</strong>، وتحتفي بجمال الكلمة
+            الصادقة حين يصبح الحرفُ رسالةً دافئة. سواء كنت تقرأها لنفسك أو تهديها
+            لمن تحب، فلكلِّ بيتٍ هنا حكايةٌ تنتظر أن تُروى.
+          </p>
+          <div class="signature">
+            <span class="signature-line" aria-hidden="true"></span>
+            <span class="signature-name">محمد</span>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <h3 class="note-box-title">اكتب خاطرةً في دفتر الديوان</h3>
+          <p class="note-box-desc">
+            أضف بيتاً أو سطراً من قلبك، وسيُحفظ في متصفحك لتعود إليه متى شئت.
+          </p>
+          <form id="note-form" class="note-form">
+            <label for="note-input" class="visually-hidden">نص الخاطرة</label>
+            <textarea
+              id="note-input"
+              rows="3"
+              maxlength="240"
+              placeholder="اكتب شعرك أو خاطرتك هنا..."
+              required
+            ></textarea>
+            <button type="submit" class="btn btn-primary" id="note-submit-btn">
+              حفظ الخاطرة
+            </button>
+          </form>
+          <ul class="saved-notes" id="saved-notes" aria-label="الخواطر المحفوظة"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-ornament" aria-hidden="true">✦</span>
+        <span>ديوان محمد</span>
+      </div>
+      <p class="footer-copy">© 2026 محمد — كُتب بكل حب وشوق باستخدام HTML وCSS.</p>
+      <a
+        href="https://github.com/alnneie-blip/mohammed-poems"
+        class="footer-link"
+        id="github-link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub
+      </a>
+    </div>
+  </footer>
+
+  <!-- نافذة قراءة القصيدة -->
+  <div class="modal hidden" id="poem-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <article class="modal-sheet">
+      <div class="modal-top">
+        <span class="modal-category" id="modal-category"></span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="إغلاق">
+          ×
+        </button>
+      </div>
+
+      <h3 class="modal-title" id="modal-title"></h3>
+      <div class="modal-divider" aria-hidden="true">
+        <span>✦</span>
+      </div>
+      <div class="modal-verses" id="modal-verses"></div>
+      <p class="modal-author">— محمد</p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="modal-copy-btn">
+          نسخ القصيدة
+        </button>
+        <button type="button" class="btn btn-ghost" id="modal-fav-btn">
+          أضف للمفضلة
+        </button>
+      </div>
+    </article>
+  </div>
+
+  <!-- إشعار منبثق -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
